@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Gallery | CodeAlpha</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    .filters {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .filters button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .filters button:hover {
+      background-color: #2980b9;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      flex-direction: column;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .nav-btn {
+      font-size: 2rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 20px;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Responsive Image Gallery</h1>
+    <p>With Filters, Hover Effects & Lightbox Navigation</p>
+  </header>
+
+  <div class="filters">
+    <button onclick="filterImages('all')">All</button>
+    <button onclick="filterImages('nature')">Nature</button>
+    <button onclick="filterImages('flowers')">Flowers</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <img src="https://media.istockphoto.com/id/2150756070/photo/gapstow-bridge-in-central-park-in-summer-early-morning.jpg?s=1024x1024&w=is&k=20&c=unq053T4Z5LmOsTTNh90G94PgEYz4Ltk3zUSZjxea34=" data-category="nature" onclick="openLightbox(0)">
+    <img src="https://images.pexels.com/photos/158063/bellingrath-gardens-alabama-landscape-scenic-158063.jpeg?auto=compress&cs=tinysrgb&w=600" data-category="nature" onclick="openLightbox(1)">
+    <img src="https://content.pexels.com/images/canva/ai-generated-ad/off-theme/lupine_field_under_a_bright_blue_sky-full.jpg" data-category="nature" onclick="openLightbox(2)">
+    <img src="https://media.istockphoto.com/id/1455208101/photo/beautiful-view-of-colorful-flowers-in-a-keukenhof-park-the-netherlands.jpg?s=612x612&w=is&k=20&c=0mAQR67_nnoEN12PTukBNQu-ozezfcwyPRYkzauUxpE=" data-category="nature" onclick="openLightbox(3)">
+    <img src="https://content.pexels.com/images/canva/ai-generated-ad/off-theme/forest_starry_winter_night-full.jpg" data-category="nature" onclick="openLightbox(4)">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTixMUT-tvYkn-4K0khhYC3lKHV_mRmBGpc0g&s" data-category="flowers" onclick="openLightbox(5)">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTffEKFCCusOFWVjR5PTIqzNzlHfzwbLa_J5g&s" data-category="flowers" onclick="openLightbox(6)">
+    <img src="https://i.pinimg.com/236x/8a/2d/e6/8a2de616b44b899ea4d0f5bead58ca84.jpg" data-category="flowers" onclick="openLightbox(7)">
+    <img src="https://www.verdissimo.com/wp-content/uploads/2023/08/Verdissimo_flores_bonitas_CONT_12.jpg" data-category="flowers" onclick="openLightbox(8)">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgi-L4rtPq-AspPtoTr2ZoiMLORs_de4SogQ&s" data-category="flowers" onclick="openLightbox(9)">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwVRvRNE9dTG6YUVvp9Tild2GjQJZwu9NeJg&s" data-category="flowers" onclick="openLightbox(10)">
+    <img src="https://i.pinimg.com/1200x/b5/a6/82/b5a682962e92840bb299d3ed126678a1.jpg" data-category="nature" onclick="openLightbox(11)">
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="nav-controls">
+      <button class="nav-btn" onclick="navigate(-1)">❮</button>
+      <button class="nav-btn" onclick="navigate(1)">❯</button>
+    </div>
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let currentIndex = 0;
+
+    function filterImages(category) {
+      images.forEach((img, index) => {
+        if (category === 'all' || img.dataset.category === category) {
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lightboxImg.src = images[index].src;
+      lightbox.style.display = 'flex';
+    }
+
+    function navigate(direction) {
+      const visibleImages = Array.from(images).filter(img => img.style.display !== 'none');
+      const visibleIndexes = visibleImages.map(img => Array.from(images).indexOf(img));
+      const currentVisibleIndex = visibleIndexes.indexOf(currentIndex);
+      let nextVisibleIndex = currentVisibleIndex + direction;
+
+      if (nextVisibleIndex < 0) nextVisibleIndex = visibleIndexes.length - 1;
+      if (nextVisibleIndex >= visibleIndexes.length) nextVisibleIndex = 0;
+
+      currentIndex = visibleIndexes[nextVisibleIndex];
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    lightbox.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
